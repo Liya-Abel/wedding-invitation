@@ -1,0 +1,1277 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лия & Антон · Свадьба · 12–15 Августа 2026</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --forest: #2d4a35;
+            --sage: #6b8f71;
+            --light-sage: #a8c4a2;
+            --pale-sage: #daebd5;
+            --cream: #f5f0e8;
+            --warm-white: #faf8f3;
+            --beige: #e5d5b8;
+            --tan: #b8a48c;
+            --text: #2e2e26;
+            --text-muted: #7a7a6a;
+            --border: #c8d8c0;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Jost', sans-serif;
+            background: var(--cream);
+            color: var(--text);
+            font-weight: 300;
+            font-size: 16px;
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+        h1, h2, h3 { font-family: 'Cormorant Garamond', serif; font-weight: 400; }
+        .section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(3rem, 7vw, 6rem);
+            font-weight: 300;
+            color: var(--forest);
+            text-align: center;
+            margin-bottom: 0.5rem;
+            line-height: 1;
+            letter-spacing: -0.01em;
+        }
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.72rem;
+            letter-spacing: 0.28em;
+            text-transform: uppercase;
+            margin-bottom: 3.5rem;
+        }
+        section { padding: 7rem 1.5rem; }
+        .container { max-width: 960px; margin: 0 auto; }
+        .botanical-divider {
+            display: flex; align-items: center; justify-content: center;
+            gap: 1rem; margin: 1.5rem 0 3.5rem; color: var(--sage);
+            font-size: 1rem; letter-spacing: 0.5em;
+        }
+        .botanical-divider::before, .botanical-divider::after {
+            content: ''; flex: 1; height: 1px;
+            background: linear-gradient(to right, transparent, var(--border));
+        }
+        .botanical-divider::after { background: linear-gradient(to left, transparent, var(--border)); }
+
+        /* PHOTO SECTION BACKGROUNDS */
+        .photo-bg {
+            position: relative; background-color: var(--forest);
+            background-size: cover; background-position: center;
+            background-attachment: fixed;
+        }
+        .photo-bg::before {
+            content: ''; position: absolute; inset: 0;
+            background: rgba(20,38,25,0.65); z-index: 0;
+        }
+        .photo-bg > .container { position: relative; z-index: 1; }
+        .photo-bg .section-title { color: #fff; }
+        .photo-bg .section-subtitle { color: var(--light-sage); }
+        .photo-bg .botanical-divider { color: var(--light-sage); }
+        .photo-bg .botanical-divider::before { background: linear-gradient(to right, transparent, rgba(168,196,162,0.3)); }
+        .photo-bg .botanical-divider::after { background: linear-gradient(to left, transparent, rgba(168,196,162,0.3)); }
+
+        /* HERO */
+        #hero {
+            min-height: 100vh; display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+            /* Тёмно-зелёный — пока нет фото. Добавь "photo-hero.jpg" в папку */
+            background: linear-gradient(160deg, #1a2e1f 0%, #2d4a35 50%, #1e3828 100%);
+            background-image: url('photo-hero.jpg');
+            background-size: cover; background-position: center top;
+            position: relative; padding: 4rem 2rem; text-align: center; overflow: hidden;
+        }
+        #hero::before {
+            content: ''; position: absolute; inset: 0;
+            background: linear-gradient(to bottom,
+                rgba(20,38,25,0.62) 0%,
+                rgba(20,38,25,0.45) 50%,
+                rgba(20,38,25,0.72) 100%);
+            z-index: 0;
+        }
+        #hero > * { position: relative; z-index: 1; }
+        .hero-eyebrow {
+            font-size: 0.72rem; letter-spacing: 0.42em; text-transform: uppercase;
+            color: var(--light-sage); margin-bottom: 2rem; opacity: 0.85;
+        }
+        .hero-names {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(5rem, 16vw, 13rem);
+            font-weight: 300; font-style: italic; line-height: 0.85;
+            color: #fff; letter-spacing: -0.02em;
+        }
+        .hero-amp { color: var(--light-sage); display: block; font-size: 0.55em; line-height: 1.5; }
+        .hero-invite {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(1rem, 2.5vw, 1.5rem);
+            font-weight: 300; color: rgba(218,235,213,0.8);
+            margin: 2.5rem 0 1rem; font-style: italic;
+        }
+        .hero-date {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(1.5rem, 3.5vw, 2.4rem);
+            font-weight: 400; color: #fff;
+            letter-spacing: 0.12em; margin-bottom: 0.5rem;
+        }
+        .hero-location {
+            font-size: 0.72rem; letter-spacing: 0.28em; text-transform: uppercase;
+            color: var(--light-sage); margin-bottom: 3rem; opacity: 0.75;
+        }
+        .hero-scroll {
+            position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+            font-size: 0.68rem; letter-spacing: 0.28em; text-transform: uppercase;
+            color: var(--light-sage); animation: bobble 2.5s ease-in-out infinite; opacity: 0.7;
+        }
+        @keyframes bobble {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(7px); }
+        }
+        .countdown {
+            display: flex; gap: 1.5rem; justify-content: center;
+            margin: 1.5rem 0 2.5rem;
+        }
+        .countdown-item { text-align: center; }
+        .countdown-num {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.8rem; font-weight: 300;
+            color: #fff; line-height: 1;
+        }
+        .countdown-label {
+            font-size: 0.62rem; letter-spacing: 0.15em;
+            text-transform: uppercase; color: var(--light-sage); margin-top: 0.25rem;
+        }
+        .countdown-sep {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem; color: var(--light-sage); align-self: flex-start; margin-top: 0.3rem; opacity: 0.5;
+        }
+
+        /* NAV */
+        nav {
+            position: sticky; top: 0; z-index: 100;
+            background: rgba(20,38,25,0.94);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(107,143,113,0.2);
+            padding: 1rem 2rem;
+        }
+        nav ul { display: flex; justify-content: center; gap: 2.5rem; list-style: none; flex-wrap: wrap; }
+        nav a {
+            font-size: 0.68rem; letter-spacing: 0.22em; text-transform: uppercase;
+            color: var(--light-sage); text-decoration: none; transition: color 0.3s;
+            padding: 0.25rem 0;
+        }
+        nav a:hover { color: #fff; }
+
+        /* PROGRAM */
+        #program { background: var(--cream); }
+        .days-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 0; margin-top: 0; border: 1px solid var(--border);
+        }
+        .day-card {
+            background: var(--warm-white); border-right: 1px solid var(--border);
+            padding: 2.5rem 1.75rem; position: relative;
+            transition: background 0.3s ease;
+        }
+        .day-card:last-child { border-right: none; }
+        .day-card:hover { background: #f0ece3; }
+        .day-card.main-day {
+            background: var(--forest); color: var(--cream); border-color: var(--forest);
+        }
+        .day-card.main-day:hover { background: #3a5e44; }
+        .day-bg-num {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 7rem; font-weight: 300; line-height: 1;
+            color: var(--pale-sage); position: absolute; bottom: 1rem; right: 1rem;
+            opacity: 0.18; user-select: none;
+        }
+        .day-card.main-day .day-bg-num { color: var(--light-sage); opacity: 0.15; }
+        .day-weekday {
+            font-size: 0.65rem; letter-spacing: 0.25em; text-transform: uppercase;
+            color: var(--sage); margin-bottom: 0.75rem;
+        }
+        .day-card.main-day .day-weekday { color: var(--light-sage); }
+        .day-emoji { font-size: 1.8rem; margin-bottom: 0.75rem; display: block; }
+        .day-title {
+            font-family: 'Cormorant Garamond', serif; font-size: 2rem;
+            font-weight: 400; margin-bottom: 1.25rem; color: var(--forest); line-height: 1.1;
+        }
+        .day-card.main-day .day-title { color: var(--warm-white); }
+        .day-content { font-size: 0.88rem; line-height: 1.8; color: var(--text-muted); }
+        .day-card.main-day .day-content { color: rgba(218,235,213,0.85); }
+        .day-content ul { padding-left: 1.1rem; margin-top: 0.5rem; }
+        .day-content li { margin-bottom: 0.3rem; }
+        .day-content strong { color: var(--forest); }
+        .day-card.main-day .day-content strong { color: var(--pale-sage); }
+        @media (max-width: 700px) {
+            .days-grid { grid-template-columns: 1fr 1fr; }
+            .day-card { border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+        }
+        @media (max-width: 440px) {
+            .days-grid { grid-template-columns: 1fr; }
+            .day-card { border-right: none; }
+        }
+
+        /* DRESS CODE */
+        #dresscode {
+            /* Тёмно-зелёный — пока нет фото. Добавь "photo-dresscode.jpg" в папку */
+            background: linear-gradient(135deg, #243d2a 0%, #1e3326 100%);
+            background-image: url('photo-dresscode.jpg');
+            background-size: cover; background-position: center;
+            background-attachment: fixed;
+        }
+        #dresscode::before {
+            content: ''; position: absolute; inset: 0;
+            background: rgba(20,38,25,0.68); z-index: 0;
+        }
+        #dresscode { position: relative; }
+        #dresscode > .container { position: relative; z-index: 1; }
+        #dresscode .section-title { color: #fff; }
+        #dresscode .section-subtitle { color: var(--light-sage); }
+        #dresscode .botanical-divider { color: var(--light-sage); }
+        #dresscode .botanical-divider::before { background: linear-gradient(to right, transparent, rgba(168,196,162,0.35)); }
+        #dresscode .botanical-divider::after { background: linear-gradient(to left, transparent, rgba(168,196,162,0.35)); }
+        #dresscode .dresscode-intro { color: rgba(218,235,213,0.8); }
+        #dresscode .dresscode-quote { background: rgba(255,255,255,0.07); border-left-color: var(--light-sage); color: var(--pale-sage); }
+        #dresscode .color-name { color: var(--light-sage); }
+        #dresscode .tag-yes { background: var(--light-sage); color: var(--forest); }
+        #dresscode .tag-no { border-color: rgba(168,196,162,0.4); color: rgba(168,196,162,0.55); }
+        .dresscode-intro {
+            max-width: 620px; margin: 0 auto 2.5rem;
+            text-align: center; color: var(--text-muted); font-size: 0.95rem;
+        }
+        .color-palette {
+            display: flex; justify-content: center; gap: 1.2rem;
+            margin: 2rem 0; flex-wrap: wrap;
+        }
+        .color-swatch { text-align: center; }
+        .color-circle {
+            width: 48px; height: 48px; border-radius: 50%;
+            margin: 0 auto 0.4rem; box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+        }
+        .color-name { font-size: 0.68rem; color: var(--text-muted); letter-spacing: 0.1em; text-transform: uppercase; }
+        .dresscode-quote {
+            background: var(--warm-white); border-left: 3px solid var(--sage);
+            padding: 1.25rem 1.75rem; margin: 2rem auto; max-width: 600px;
+            border-radius: 0 4px 4px 0; font-style: italic;
+            color: var(--text-muted); font-size: 0.9rem; line-height: 1.8;
+        }
+        .tags-wrap { text-align: center; margin: 1.5rem 0 2.5rem; }
+        .tag {
+            display: inline-block; padding: 0.35rem 1rem; margin: 0.25rem;
+            font-size: 0.75rem; border-radius: 50px; letter-spacing: 0.05em;
+        }
+        .tag-yes { background: var(--forest); color: var(--cream); }
+        .tag-no {
+            border: 1px solid var(--tan); color: var(--tan);
+            text-decoration: line-through; opacity: 0.75;
+        }
+
+        /* CAROUSEL */
+        .carousel-section { margin-top: 2rem; }
+        .carousel-title {
+            font-family: 'Cormorant Garamond', serif; font-size: 1.6rem;
+            color: var(--forest); text-align: center; margin-bottom: 0.5rem;
+        }
+        .carousel-subtitle {
+            text-align: center; font-size: 0.75rem; letter-spacing: 0.18em;
+            text-transform: uppercase; color: var(--sage); margin-bottom: 1.5rem;
+        }
+        .carousel-wrap { position: relative; overflow: hidden; border-radius: 4px; }
+        .carousel-track {
+            display: flex; transition: transform 0.4s ease;
+            will-change: transform;
+        }
+        .carousel-slide {
+            min-width: calc(100% / 4); padding: 0 0.4rem;
+        }
+        @media (max-width: 700px) { .carousel-slide { min-width: calc(100% / 2); } }
+        @media (max-width: 420px) { .carousel-slide { min-width: 100%; } }
+        .carousel-slide img {
+            width: 100%; aspect-ratio: 3/4; object-fit: cover;
+            border-radius: 3px; display: block;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+        .carousel-btn {
+            position: absolute; top: 50%; transform: translateY(-50%);
+            background: rgba(250,248,243,0.9); border: 1px solid var(--border);
+            width: 40px; height: 40px; border-radius: 50%; cursor: pointer;
+            font-size: 1.1rem; display: flex; align-items: center; justify-content: center;
+            transition: background 0.2s; z-index: 10; box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .carousel-btn:hover { background: var(--cream); }
+        .carousel-prev { left: 0.5rem; }
+        .carousel-next { right: 0.5rem; }
+        .carousel-dots {
+            display: flex; justify-content: center; gap: 0.4rem; margin-top: 1rem;
+        }
+        .carousel-dot {
+            width: 6px; height: 6px; border-radius: 50%;
+            background: var(--border); cursor: pointer; transition: background 0.3s;
+        }
+        .carousel-dot.active { background: var(--sage); }
+
+        /* ACCOMMODATION */
+        #accommodation {
+            /* Тёмно-зелёный — пока нет фото. Добавь "photo-accomm.jpg" в папку */
+            background: linear-gradient(135deg, #1e3326 0%, #2a4535 100%);
+            background-image: url('photo-accomm.jpg');
+            background-size: cover; background-position: center 30%;
+            background-attachment: fixed;
+            position: relative;
+        }
+        #accommodation::before {
+            content: ''; position: absolute; inset: 0;
+            background: rgba(20,38,25,0.72); z-index: 0;
+        }
+        #accommodation > .container { position: relative; z-index: 1; }
+        #accommodation .section-title { color: #fff; }
+        #accommodation .section-subtitle { color: var(--light-sage); }
+        #accommodation .botanical-divider { color: var(--light-sage); }
+        #accommodation .botanical-divider::before { background: linear-gradient(to right, transparent, rgba(168,196,162,0.35)); }
+        #accommodation .botanical-divider::after { background: linear-gradient(to left, transparent, rgba(168,196,162,0.35)); }
+        .accomm-inner { max-width: 660px; margin: 0 auto; text-align: center; }
+        .accomm-icon { font-size: 3rem; margin-bottom: 1rem; }
+        .accomm-lead {
+            font-family: 'Cormorant Garamond', serif; font-size: 1.45rem;
+            font-style: italic; color: rgba(218,235,213,0.85); margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+        .info-box {
+            background: rgba(255,255,255,0.08); border-left: 3px solid var(--light-sage);
+            padding: 1.25rem 1.75rem; border-radius: 0 4px 4px 0;
+            margin: 1.5rem 0; font-size: 0.9rem; color: var(--pale-sage);
+            text-align: left; line-height: 1.7;
+        }
+        .accomm-note { font-size: 0.85rem; color: var(--light-sage); margin-top: 1rem; opacity: 0.75; }
+
+        /* GIFTS */
+        #gifts { background: var(--warm-white); }
+        .gifts-grid {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin-top: 0;
+            border: 1px solid var(--border);
+        }
+        @media (max-width: 600px) { .gifts-grid { grid-template-columns: 1fr; } }
+        .gift-card {
+            background: var(--warm-white); border-right: 1px solid var(--border);
+            padding: 2.5rem 2rem;
+        }
+        .gift-card:last-child { border-right: none; }
+        .gift-emoji { font-size: 2.4rem; margin-bottom: 1.25rem; display: block; }
+        .gift-title {
+            font-family: 'Cormorant Garamond', serif; font-size: 2rem;
+            color: var(--forest); margin-bottom: 0.75rem; line-height: 1.1;
+        }
+        .gift-text { font-size: 0.88rem; color: var(--text-muted); line-height: 1.8; }
+        .perf-list { list-style: none; padding: 0; margin: 1rem 0; }
+        .perf-list li {
+            font-size: 0.85rem; color: var(--text-muted); padding: 0.35rem 0 0.35rem 1.4rem;
+            position: relative; border-bottom: 1px solid var(--border);
+        }
+        .perf-list li:last-child { border-bottom: none; }
+        .perf-list li::before {
+            content: "✦"; position: absolute; left: 0; color: var(--sage); font-size: 0.55rem; top: 0.7rem;
+        }
+        .gift-note { font-size: 0.8rem; color: var(--tan); margin-top: 0.75rem; }
+        .gift-box {
+            background: var(--pale-sage); border-left: 3px solid var(--sage);
+            padding: 1rem 1.25rem; border-radius: 0 3px 3px 0;
+            font-size: 0.88rem; color: var(--forest); margin: 1rem 0; line-height: 1.6;
+        }
+
+        /* RSVP */
+        #rsvp { background: var(--forest); }
+        #rsvp .section-title { color: var(--pale-sage); }
+        #rsvp .section-subtitle { color: var(--light-sage); }
+        #rsvp .botanical-divider { color: var(--sage); }
+        #rsvp .botanical-divider::before { background: linear-gradient(to right, transparent, rgba(107,143,113,0.4)); }
+        #rsvp .botanical-divider::after { background: linear-gradient(to left, transparent, rgba(107,143,113,0.4)); }
+        .rsvp-lead {
+            text-align: center; color: var(--light-sage);
+            margin-bottom: 2.5rem; font-size: 0.95rem;
+        }
+        .form-box {
+            max-width: 700px; margin: 0 auto;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(168,196,162,0.2);
+            border-radius: 4px; padding: 2.5rem;
+        }
+        @media (max-width: 600px) { .form-box { padding: 1.75rem 1.25rem; } }
+        .fg { margin-bottom: 1.75rem; }
+        .fg:last-child { margin-bottom: 0; }
+        .fl {
+            display: block; font-size: 0.72rem; letter-spacing: 0.18em;
+            text-transform: uppercase; color: var(--light-sage); margin-bottom: 0.7rem;
+        }
+        .fl .req { color: #a8c4a2; }
+        input[type="text"], input[type="number"], textarea, select {
+            width: 100%; background: rgba(255,255,255,0.07);
+            border: 1px solid rgba(168,196,162,0.25);
+            border-radius: 2px; padding: 0.75rem 1rem;
+            color: var(--cream); font-family: 'Jost', sans-serif;
+            font-size: 0.92rem; font-weight: 300; outline: none;
+            transition: border-color 0.3s; line-height: 1.5;
+        }
+        input::placeholder, textarea::placeholder { color: rgba(168,196,162,0.35); }
+        input:focus, textarea:focus, select:focus { border-color: var(--light-sage); }
+        textarea { min-height: 90px; resize: vertical; }
+        select { cursor: pointer; }
+        select option { background: #2a4530; }
+        .rg { display: flex; flex-direction: column; gap: 0.65rem; }
+        .ro { display: flex; align-items: flex-start; gap: 0.7rem; cursor: pointer; }
+        .ro input[type="radio"] { width: 17px; height: 17px; accent-color: var(--light-sage); margin-top: 0.2rem; flex-shrink: 0; cursor: pointer; }
+        .ro-text { font-size: 0.92rem; color: var(--pale-sage); line-height: 1.4; }
+        .ro-hint { display: block; font-size: 0.78rem; color: var(--sage); margin-top: 0.15rem; }
+        .cond-group {
+            display: none; background: rgba(0,0,0,0.12);
+            border-left: 2px solid var(--sage); padding: 1.25rem 1.5rem;
+            margin-top: 0.75rem; border-radius: 0 3px 3px 0;
+        }
+        .cond-group.show { display: block; }
+        .cond-group .fg:last-child { margin-bottom: 0; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+        @media (max-width: 480px) { .form-row { grid-template-columns: 1fr; } }
+        .submit-btn {
+            width: 100%; background: transparent;
+            border: 1.5px solid var(--light-sage); color: var(--light-sage);
+            padding: 1rem 2rem; font-family: 'Jost', sans-serif;
+            font-size: 0.8rem; font-weight: 400; letter-spacing: 0.22em;
+            text-transform: uppercase; cursor: pointer;
+            transition: all 0.3s ease; border-radius: 2px; margin-top: 1rem;
+        }
+        .submit-btn:hover { background: var(--light-sage); color: var(--forest); }
+        .submit-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+        .form-success { display: none; text-align: center; padding: 3rem 1rem; }
+        .form-success h3 {
+            font-family: 'Cormorant Garamond', serif; font-size: 3rem;
+            font-weight: 300; font-style: italic; color: var(--pale-sage);
+            margin-bottom: 1rem;
+        }
+        .form-success p { color: var(--light-sage); line-height: 1.8; }
+
+        /* FOOTER */
+        footer {
+            background: #111d15; color: var(--sage);
+            text-align: center; padding: 5rem 1.5rem 3rem;
+        }
+        .footer-names {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(3rem, 10vw, 7rem);
+            font-weight: 300; font-style: italic;
+            color: rgba(107,143,113,0.25); line-height: 1;
+            margin-bottom: 2rem; letter-spacing: -0.02em;
+        }
+        .footer-text { font-size: 0.75rem; letter-spacing: 0.18em; text-transform: uppercase; }
+        footer p + p { margin-top: 0.5rem; opacity: 0.5; }
+
+        @media (max-width: 600px) {
+            section { padding: 5rem 1.25rem; }
+            #hero { background-attachment: scroll; }
+            #dresscode { background-attachment: scroll; }
+            #accommodation { background-attachment: scroll; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- HERO -->
+<section id="hero">
+    <div class="hero-eyebrow">Это приглашение на свадьбу</div>
+    <div class="hero-names">Лия<span class="hero-amp">&</span>Антон</div>
+    <p class="hero-invite">Мы с радостью приглашаем вас разделить<br>праздник с нами</p>
+    <div class="hero-date">12 — 15 августа 2026</div>
+    <div class="hero-location">Усадьба · <a href="https://yandex.ru/maps/-/CPA7vGnk" target="_blank" style="color:inherit; text-decoration:underline; text-decoration-style:dotted; opacity:0.85;">ИСТОРИЯ · в д. Малые Горки</a></div>
+
+    <div class="countdown" id="countdown">
+        <div class="countdown-item">
+            <div class="countdown-num" id="cd-days">—</div>
+            <div class="countdown-label">дней</div>
+        </div>
+        <div class="countdown-sep">:</div>
+        <div class="countdown-item">
+            <div class="countdown-num" id="cd-hours">—</div>
+            <div class="countdown-label">часов</div>
+        </div>
+        <div class="countdown-sep">:</div>
+        <div class="countdown-item">
+            <div class="countdown-num" id="cd-min">—</div>
+            <div class="countdown-label">минут</div>
+        </div>
+    </div>
+
+    <a href="#rsvp" style="text-decoration:none;">
+        <div style="border:1px solid rgba(168,196,162,0.6); color:#fff; font-size:0.72rem; letter-spacing:0.25em; text-transform:uppercase; padding:0.85rem 2.5rem; transition:all 0.3s; background:rgba(255,255,255,0.08);" onmouseover="this.style.background='rgba(168,196,162,0.2)'" onmouseout="this.style.background='rgba(255,255,255,0.08)'" >
+            заполнить анкету ↓
+        </div>
+    </a>
+
+    <div class="hero-scroll">листай ниже ↓</div>
+</section>
+
+<!-- NAV -->
+<nav>
+    <ul>
+        <li><a href="#program">Программа</a></li>
+        <li><a href="#dresscode">Дресс-код</a></li>
+        <li><a href="#accommodation">Проживание</a></li>
+        <li><a href="#gifts">Подарки</a></li>
+        <li><a href="#rsvp">Анкета</a></li>
+    </ul>
+</nav>
+
+<!-- PROGRAM -->
+<section id="program">
+    <div class="container">
+        <div class="section-subtitle">4 дня · 3 ночи</div>
+        <h2 class="section-title">Программа</h2>
+        <div class="botanical-divider">✦</div>
+
+        <div class="days-grid">
+            <div class="day-card">
+                <div class="day-bg-num">12</div>
+                <div class="day-weekday">Среда · 12 августа</div>
+                <span class="day-emoji">🌿</span>
+                <h3 class="day-title">День подготовки</h3>
+                <div class="day-content">
+                    <p>Это организационный день. Тут будет происходить кипиш и суета, но если вы хотите помочь, дайте нам об этом знать! Скорее всего за помощью мы будем обращаться адресно.</p>
+                    <ul>
+                        <li>Будет происходить строительство и монтаж декораций</li>
+                        <li>Украшение пространства</li>
+                        <li>Закупки и логистика</li>
+                        <li>Таскаем всё важное</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="day-card main-day">
+                <div class="day-bg-num">13</div>
+                <div class="day-weekday">Четверг · 13 августа</div>
+                <span class="day-emoji">💍</span>
+                <h3 class="day-title">День свадьбы</h3>
+                <div class="day-content">
+                    <p>День ИКС! Мы женимся и хотим, чтобы вы были рядом.</p>
+                    <ul>
+                        <li><strong>16:00 — регистрация в ЗАГСе</strong><br>Кировский ЗАГС Санкт-Петербурга<br><span style="opacity:0.8;">ул. Наличная, д. 36</span></li>
+                        <li>Трансфер от ЗАГСа до усадьбы — организуем 🚐</li>
+                        <li>Праздник на усадьбе — деревня Малые Горки, 30Б</li>
+                        <li>Танцы, тосты и веселье 🌙</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="day-card">
+                <div class="day-bg-num">14</div>
+                <div class="day-weekday">Пятница · 14 августа</div>
+                <span class="day-emoji">☀️</span>
+                <h3 class="day-title">День отдыха</h3>
+                <div class="day-content">
+                    <p>Неспешный день для всех, кто остался или уехал поспать, но вернется к нам тусоваться.</p>
+                    <ul>
+                        <li>Общий завтрак вместе</li>
+                        <li>Отдыхаем, общаемся</li>
+                        <li>Гуляем, дышим воздухом</li>
+                        <li>Рядом озеро 🌊 — возможно, купаемся!</li>
+                        <li>Делаем что хочется</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="day-card">
+                <div class="day-bg-num">15</div>
+                <div class="day-weekday">Суббота · 15 августа</div>
+                <span class="day-emoji">🚗</span>
+                <h3 class="day-title">День отъезда</h3>
+                <div class="day-content">
+                    <p>Собираемся, прощаемся и разъезжаемся с тёплыми воспоминаниями.</p>
+                    <ul>
+                        <li>Собираем вещи и пространство</li>
+                        <li>Прощальные обнимашки</li>
+                        <li>До новых встреч! 🤍</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- DRESS CODE -->
+<section id="dresscode">
+    <div class="container">
+        <div class="section-subtitle">Как одеться</div>
+        <h2 class="section-title">Дресс-код</h2>
+        <div class="botanical-divider">✦</div>
+
+        <div class="dresscode-intro">
+            <p>Празднование планируется на улице, там: газон, лето, природа. Главное — ваш комфорт, при выборе наряда ориентируйтесь именно на него.<br>Загляните сначала в свой гардероб — там наверняка найдётся идеальный вариант. Мы просим в день свадьбы надеть что-то в этих (или похожих на них) цветах:</p>
+        </div>
+
+        <div class="color-palette">
+            <div class="color-swatch"><div class="color-circle" style="background:#c8b89a;"></div><div class="color-name">бежевый</div></div>
+            <div class="color-swatch"><div class="color-circle" style="background:#8fad7e;"></div><div class="color-name">шалфей</div></div>
+            <div class="color-swatch"><div class="color-circle" style="background:#d4a842;"></div><div class="color-name">горчичный</div></div>
+            <div class="color-swatch"><div class="color-circle" style="background:#a09080;"></div><div class="color-name">мокко</div></div>
+            <div class="color-swatch"><div class="color-circle" style="background:#b8c9a8;"></div><div class="color-name">фисташка</div></div>
+            <div class="color-swatch"><div class="color-circle" style="background:#c07868;"></div><div class="color-name">терракота</div></div>
+            <div class="color-swatch"><div class="color-circle" style="background:#f0c4a0;"></div><div class="color-name">персиковый</div></div>
+        </div>
+
+        <div class="dresscode-quote">
+            «Мы искренне просим не покупать ничего нового специально для праздника: красота этого дня — в людях, а не в одежде.
+        </div>
+
+        <div style="max-width:600px; margin: 0 auto 1rem; text-align:center;">
+            <p style="font-size:0.9rem; color:rgba(218,235,213,0.75); line-height:1.8;">Простые платья, льняные и хлопковые костюмы, летние сарафаны — всё, что уже висит у вас в гардеробе. Ориентируйтесь на <strong style="color:var(--pale-sage);">тёплые натуральные оттенки</strong> — они будут гармонично смотреться в общей картине праздника на фоне зелени, неба и декора. Возможно, будет жарко — возможно, прохладно: предусмотрите варианты на разные погодные условия.</p>
+        </div>
+
+        <div style="max-width:580px; margin: 1.5rem auto; background:rgba(212,168,66,0.15); border: 1.5px solid rgba(212,168,66,0.5); border-radius:4px; padding:1rem 1.75rem; display:flex; align-items:center; gap:1rem; text-align:left;">
+            <span style="font-size:2rem; flex-shrink:0;">👟</span>
+            <div>
+                <strong style="color:#e8c96a; font-size:0.95rem; letter-spacing:0.05em;">Никаких каблуков!</strong>
+                <p style="font-size:0.85rem; color:rgba(218,235,213,0.7); margin-top:0.25rem; line-height:1.5;">Празднование планируется на улице, там: трава, гравий, насыпные дорожки. Каблуки будут мучением. Выбирайте удобную обувь на плоской подошве.</p>
+            </div>
+        </div>
+
+        <div class="tags-wrap">
+            <span class="tag tag-yes">Натуральные ткани</span>
+            <span class="tag tag-yes">Тёплые оттенки</span>
+            <span class="tag tag-yes">Плоская подошва</span>
+            <span class="tag tag-yes">Комфорт & лёгкость</span>
+            <span class="tag tag-no">Каблуки ❌</span>
+            <span class="tag tag-no">Яркие цвета</span>
+            <span class="tag tag-no">Вечерние платья</span>
+            <span class="tag tag-no">Смокинги & костюмы</span>
+        </div>
+
+        <div class="carousel-section">
+            <h3 class="carousel-title">Референсы для вдохновения</h3>
+            <p class="carousel-subtitle">листай → чтобы посмотреть образы</p>
+            <div class="carousel-wrap">
+                <div class="carousel-track" id="carouselTrack"></div>
+                <button class="carousel-btn carousel-prev" onclick="carouselMove(-1)" aria-label="Назад">‹</button>
+                <button class="carousel-btn carousel-next" onclick="carouselMove(1)" aria-label="Вперёд">›</button>
+            </div>
+            <div class="carousel-dots" id="carouselDots"></div>
+        </div>
+    </div>
+</section>
+
+<!-- ACCOMMODATION -->
+<section id="accommodation">
+    <div class="container">
+        <div class="section-subtitle">Где ночевать</div>
+        <h2 class="section-title">Проживание</h2>
+        <div class="botanical-divider">✦</div>
+        <div class="accomm-inner">
+            <div class="accomm-icon">🏡</div>
+            <p class="accomm-lead">Мы стараемся разместить всех иногородних гостей прямо на усадьбе — чтобы не тратить время на дорогу и быть вместе.</p>
+            <div class="info-box">
+                <strong>🛏 Важно знать:</strong> В доме не так много отдельных изолированных комнат. Скорее всего, будет формат «все вместе» — уютно и по-домашнему, но без гарантии личного пространства. Готовьтесь к атмосфере летнего лагеря, хорошей компании и ночным разговорам!
+            </div>
+            <p class="accomm-note">Если у вас особые пожелания или требования к размещению — напишите нам в анкете. Постараемся все учесть.</p>
+        </div>
+    </div>
+</section>
+
+<!-- GIFTS -->
+<section id="gifts">
+    <div class="container">
+        <div class="section-subtitle">Что подарить</div>
+        <h2 class="section-title">Подарки & Впечатления</h2>
+        <div class="botanical-divider">✦</div>
+        <div class="gifts-grid">
+            <div class="gift-card">
+                <span class="gift-emoji">🎭</span>
+                <h3 class="gift-title">Эмоциональный подарок (это обязаловка!)</h3>
+                <p class="gift-text">Самый ценный подарок для нас — это эмоции дорогих и любимых людей. Мы просим всех подготовить что-то особенное для наполнения праздника:</p>
+                <ul class="perf-list">
+                    <li>Стихотворение или тост от сердца</li>
+                    <li>Песня — живьём или под гитару/фонограмму</li>
+                    <li>Танец или небольшой спектакль</li>
+                    <li>Видео-поздравление или мини-фильм</li>
+                    <li>Стендап про семейную жизнь</li>
+                    <li>Квест или конкурс для всех гостей</li>
+                    <li>Фотоколлаж или воспоминание</li>
+                    <li>Что-то, чем вы пробудите эмоции окружающих ✨</li>
+                </ul>
+                <p class="gift-note">Отметьте в анкете, что понадобится для вашего выступления — мы будем готовы.</p>
+            </div>
+            <div class="gift-card">
+                <span class="gift-emoji">🌸</span>
+                <h3 class="gift-title">Материальный подарок</h3>
+                <p class="gift-text">Многие потратят много денег на приезд к нам, да и кризис в стране, так что самый классный подарок – это ваше присутствие – возможность вас обнять, пощупать и разделить этот день.</p>
+                <div class="gift-box">
+                    Если хочется порадовать нас еще каким-то подарком — <strong>деньги</strong> это самый практичный способ 💚<br>Но если хочется подарить что-то прям вещественное — мы вас очень понимаем! Ближе к свадьбе мы составим <strong style="color:var(--forest)">вишлист</strong> и поделимся им по запросу.
+                </div>
+                <p class="gift-note">Пожалуйста, не дарите цветы — мы любим живые растения, но они и так будут присутствовать в декоре, всем нам их будет достаточно 🌿</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- RSVP -->
+<section id="rsvp">
+    <div class="container">
+        <div class="section-subtitle">Расскажите о себе</div>
+        <h2 class="section-title">Анкета гостя</h2>
+        <div class="botanical-divider">✦</div>
+        <p class="rsvp-lead">Заполните анкету — это поможет нам позаботиться о вас как следует 🌿</p>
+
+        <div class="form-box">
+            <form id="rsvpForm" name="rsvp" method="POST">
+
+                <!-- Имя -->
+                <div class="fg">
+                    <label class="fl" for="name">Ваше имя и фамилия <span class="req">*</span></label>
+                    <input type="text" id="name" name="name" placeholder="Имя Фамилия" required>
+                </div>
+
+                <!-- Участие -->
+                <div class="fg">
+                    <label class="fl">Смогу прийти? <span class="req">*</span></label>
+                    <div class="rg">
+                        <label class="ro">
+                            <input type="radio" name="attendance" value="Приеду!" required>
+                            <span class="ro-text">Приеду! 🎉</span>
+                        </label>
+                        <label class="ro">
+                            <input type="radio" name="attendance" value="Не смогу">
+                            <span class="ro-text">К сожалению, не смогу 💔</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Дни — скрытый блок -->
+                <div class="fg" id="daysGroup" style="display:none;">
+                    <label class="fl" for="days">Какие дни планируешь быть?</label>
+                    <select id="days" name="days">
+                        <option value="">— выбери вариант —</option>
+                        <option value="12–15 августа (все дни)">12–15 августа — все дни 🌿</option>
+                        <option value="12–13 августа">12–13 августа — помочь + свадьба</option>
+                        <option value="Только 13 августа">Только 13-е — день свадьбы 💍</option>
+                        <option value="13–14 августа">13–14 августа — свадьба + чилл</option>
+                        <option value="13–15 августа">13–15 августа — свадьба + чилл + отъезд</option>
+                    </select>
+                </div>
+
+                <!-- С кем приедешь — показывается только если "Приеду!" -->
+                <div class="fg" id="companionGroup" style="display:none;">
+                    <label class="fl">Приеду... <span class="req">*</span></label>
+                    <div class="rg">
+                        <label class="ro">
+                            <input type="radio" name="companion" value="Один / одна">
+                            <span class="ro-text">Один / одна</span>
+                        </label>
+                        <label class="ro">
+                            <input type="radio" name="companion" value="С мужем / женой / партнёром">
+                            <span class="ro-text">С мужем / женой / партнёром 💑</span>
+                        </label>
+                    </div>
+                    <div class="cond-group" id="partnerNameGroup">
+                        <div class="fg">
+                            <label class="fl" for="partnerName">Имя партнёра</label>
+                            <input type="text" id="partnerName" name="partnerName" placeholder="Имя Фамилия">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Дети -->
+                <div class="fg">
+                    <label class="fl">Буду с детьми?</label>
+                    <div class="rg">
+                        <label class="ro">
+                            <input type="radio" name="hasChildren" value="Нет">
+                            <span class="ro-text">Нет, без детей</span>
+                        </label>
+                        <label class="ro">
+                            <input type="radio" name="hasChildren" value="Да">
+                            <span class="ro-text">Да, беру детей 👶</span>
+                        </label>
+                    </div>
+                    <div class="cond-group" id="childrenGroup">
+                        <div class="fg">
+                            <label class="fl" for="childrenNeeds">Расскажите о ребёнке / детях <span class="req">*</span></label>
+                            <textarea id="childrenNeeds" name="childrenNeeds" placeholder="Сколько детей, возраст, что нужно для комфорта: кроватка, зона для игр, особое питание, аллергии..."></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Алкоголь -->
+                <div class="fg">
+                    <label class="fl">Алкоголь <span class="req">*</span></label>
+
+                    <div style="font-size:0.7rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--sage);margin-bottom:0.6rem;">Про вас</div>
+                    <div class="rg">
+                        <label class="ro">
+                            <input type="radio" name="alcohol" value="Пью" required>
+                            <span class="ro-text">Пью 🥂</span>
+                        </label>
+                        <label class="ro">
+                            <input type="radio" name="alcohol" value="Иногда бокал-другой">
+                            <span class="ro-text">Иногда — бокал-другой</span>
+                        </label>
+                        <label class="ro">
+                            <input type="radio" name="alcohol" value="Не пью">
+                            <span class="ro-text">Не пью — только безалкогольное 🍹</span>
+                        </label>
+                    </div>
+
+                    <!-- Алкоголь партнёра — скрыт, показывается если есть партнёр -->
+                    <div id="partnerAlcohol" style="display:none; margin-top:1.25rem;">
+                        <div style="font-size:0.7rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--sage);margin-bottom:0.6rem;">Партнёр (<span data-partner-name>партнёр</span>)</div>
+                        <div class="rg">
+                            <label class="ro">
+                                <input type="radio" name="alcoholPartner" value="Пьёт">
+                                <span class="ro-text">Пьёт 🥂</span>
+                            </label>
+                            <label class="ro">
+                                <input type="radio" name="alcoholPartner" value="Иногда бокал-другой">
+                                <span class="ro-text">Иногда — бокал-другой</span>
+                            </label>
+                            <label class="ro">
+                                <input type="radio" name="alcoholPartner" value="Не пьёт">
+                                <span class="ro-text">Не пьёт — только безалкогольное 🍹</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Питание -->
+                <div class="fg">
+                    <label class="fl">Питание & аллергии <span class="req">*</span></label>
+
+                    <div style="font-size:0.7rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--sage);margin-bottom:0.6rem;">Про вас</div>
+                    <div class="rg">
+                        <label class="ro">
+                            <input type="radio" name="foodType" value="Ем всё" required>
+                            <span class="ro-text">Ем всё — никаких ограничений 🙌</span>
+                        </label>
+                        <label class="ro">
+                            <input type="radio" name="foodType" value="Вегетарианец">
+                            <span class="ro-text">Вегетарианец</span>
+                        </label>
+                        <label class="ro">
+                            <input type="radio" name="foodType" value="Веган">
+                            <span class="ro-text">Веган</span>
+                        </label>
+                        <label class="ro">
+                            <input type="radio" name="foodType" value="Есть ограничения или аллергии">
+                            <span class="ro-text">Есть аллергии или что-то не ем<span class="ro-hint">расскажу подробнее</span></span>
+                        </label>
+                    </div>
+                    <div class="cond-group" id="foodGroup">
+                        <div class="fg">
+                            <label class="fl" for="foodRestrictions">Расскажи подробнее</label>
+                            <textarea id="foodRestrictions" name="foodRestrictions" placeholder="Аллергия на орехи, не ем морепродукты, непереносимость лактозы..."></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Питание партнёра — скрыто -->
+                    <div id="partnerFood" style="display:none; margin-top:1.25rem;">
+                        <div style="font-size:0.7rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--sage);margin-bottom:0.6rem;">Партнёр (<span data-partner-name>партнёр</span>)</div>
+                        <div class="rg">
+                            <label class="ro">
+                                <input type="radio" name="foodTypePartner" value="Ест всё">
+                                <span class="ro-text">Ест всё — никаких ограничений 🙌</span>
+                            </label>
+                            <label class="ro">
+                                <input type="radio" name="foodTypePartner" value="Вегетарианец">
+                                <span class="ro-text">Вегетарианец</span>
+                            </label>
+                            <label class="ro">
+                                <input type="radio" name="foodTypePartner" value="Веган">
+                                <span class="ro-text">Веган</span>
+                            </label>
+                            <label class="ro">
+                                <input type="radio" name="foodTypePartner" value="Есть ограничения или аллергии">
+                                <span class="ro-text">Есть аллергии или что-то не ест<span class="ro-hint">расскажу подробнее</span></span>
+                            </label>
+                        </div>
+                        <div class="cond-group" id="foodGroupPartner">
+                            <div class="fg">
+                                <label class="fl" for="foodRestrictionsPartner">Расскажи подробнее</label>
+                                <textarea id="foodRestrictionsPartner" name="foodRestrictionsPartner" placeholder="Аллергия на орехи, не ест морепродукты..."></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Питание детей — скрыто -->
+                    <div id="childrenFood" style="display:none; margin-top:1.25rem;">
+                        <div style="font-size:0.7rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--sage);margin-bottom:0.6rem;">Ребёнок / дети</div>
+                        <div class="rg">
+                            <label class="ro">
+                                <input type="radio" name="foodTypeChildren" value="Ест всё">
+                                <span class="ro-text">Ест всё — никаких ограничений 🙌</span>
+                            </label>
+                            <label class="ro">
+                                <input type="radio" name="foodTypeChildren" value="Вегетарианец / веган">
+                                <span class="ro-text">Вегетарианец / веган</span>
+                            </label>
+                            <label class="ro">
+                                <input type="radio" name="foodTypeChildren" value="Есть ограничения или аллергии">
+                                <span class="ro-text">Есть аллергии или что-то не ест<span class="ro-hint">расскажу подробнее</span></span>
+                            </label>
+                        </div>
+                        <div class="cond-group" id="foodGroupChildren">
+                            <div class="fg">
+                                <label class="fl" for="foodRestrictionsChildren">Расскажи подробнее</label>
+                                <textarea id="foodRestrictionsChildren" name="foodRestrictionsChildren" placeholder="Аллергия, непереносимость, только определённые продукты..."></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Выступление -->
+                <div class="fg">
+                    <div style="background:rgba(168,196,162,0.12); border-left:2px solid var(--sage); padding:1rem 1.25rem; border-radius:0 3px 3px 0; margin-bottom:1.25rem;">
+                        <p style="font-size:0.88rem; color:var(--pale-sage); line-height:1.7;">
+                            🎭 <strong style="color:var(--light-sage);">Важно!</strong> У нас не будет ведущего — весь праздничный вечер мы организуем и наполняем сами, вместе с вами. Поэтому просим каждого гостя (или семью) подготовить один номер от себя. Это может быть что угодно — главное, что от сердца.
+                        </p>
+                    </div>
+                    <label class="fl">Мой номер / выступление <span class="req">*</span></label>
+                    <div class="rg">
+                        <label class="ro">
+                            <input type="radio" name="performance" value="Уже есть идея!" required>
+                            <span class="ro-text">Уже есть идея! 🎭<span class="ro-hint">укажу, что нужно подготовить</span></span>
+                        </label>
+                        <label class="ro">
+                            <input type="radio" name="performance" value="Думаю об этом">
+                            <span class="ro-text">Думаю над идеей, пока без конкретики</span>
+                        </label>
+                        <label class="ro">
+                            <input type="radio" name="performance" value="Хочу, нужна помощь с идеей">
+                            <span class="ro-text">Хочу участвовать — помогите придумать!</span>
+                        </label>
+                    </div>
+                    <div class="cond-group" id="perfGroup">
+                        <div class="fg">
+                            <label class="fl" for="performanceDesc">Что нужно подготовить для вашего номера?</label>
+                            <textarea id="performanceDesc" name="performanceDesc" placeholder="Например: микрофон, колонка, проектор и экран, только музыкальное сопровождение, ничего — справлюсь сам..."></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Трансфер -->
+                <div class="fg" id="transferGroup" style="display:none;">
+                    <label class="fl">Как добираетесь? <span class="req">*</span></label>
+                    <div class="rg">
+                        <label class="ro">
+                            <input type="radio" name="transfer" value="Доберусь самостоятельно">
+                            <span class="ro-text">Доберусь самостоятельно 🚗</span>
+                        </label>
+                        <label class="ro">
+                            <input type="radio" name="transfer" value="Нужен трансфер от ЗАГСа">
+                            <span class="ro-text">Нужен трансфер от ЗАГСа до усадьбы 🚐<span class="ro-hint">организуем — просто отметьте</span></span>
+                        </label>
+                        <label class="ro">
+                            <input type="radio" name="transfer" value="Нужен трансфер от ж/д вокзала">
+                            <span class="ro-text">Нужен трансфер от ж/д вокзала<span class="ro-hint">уточним маршрут ближе к дате</span></span>
+                        </label>
+                        <label class="ro">
+                            <input type="radio" name="transfer" value="Нужен трансфер из аэропорта">
+                            <span class="ro-text">Нужен трансфер из аэропорта<span class="ro-hint">уточним маршрут ближе к дате</span></span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Комментарий -->
+                <div class="fg">
+                    <label class="fl" for="comment">Комментарии, вопросы, пожелания</label>
+                    <textarea id="comment" name="comment" placeholder="Есть что добавить? Любые слова приветствуются 🌿"></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn" id="submitBtn">Отправить анкету ✦</button>
+            </form>
+
+            <div class="form-success" id="formSuccess">
+                <h3>Спасибо! 🌿</h3>
+                <p>Мы получили твою анкету и очень рады.<br><br>До встречи — 12–15 августа 2026!<br>С любовью, Лия & Антон ✦</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="footer-names">Лия & Антон</div>
+    <p class="footer-text">Свадьба · Август 2026</p>
+    <p>С любовью ждём вас 🌿</p>
+</footer>
+
+<script>
+const PHOTOS = [
+  "ref1.jpg",
+  "ref2.jpg",
+  "ref3.jpg",
+  "ref4.jpg",
+  "ref5.jpg",
+  "ref6.jpg",
+  "ref7.jpg",
+  "ref8.jpg",
+  "ref9.jpg",
+  "ref10.jpg",
+  "ref11.jpg",
+  "ref12.jpg",
+  "ref13.jpg",
+  "ref14.jpg",
+  "ref15.jpg",
+  "ref16.jpg",
+  "ref17.jpg",
+  "ref18.jpg",
+  "ref19.jpg",
+  "ref20.jpg",
+  "ref21.jpg",
+  "ref22.jpg",
+  "ref23.jpg",
+  "ref24.jpg",
+  "ref25.jpg",
+  "ref26.jpg",
+  "ref27.jpg",
+  "ref28.jpg",
+  "ref29.jpg",
+  "ref30.jpg",
+  "ref31.jpg",
+  "ref32.jpg",
+];
+
+
+// === COUNTDOWN ===
+function updateCountdown() {
+    const target = new Date('2026-08-13T12:00:00');
+    const now = new Date();
+    const diff = target - now;
+    if (diff <= 0) {
+        document.getElementById('countdown').innerHTML = '<div style="font-family:Cormorant Garamond,serif;font-size:1.5rem;color:var(--sage);font-style:italic;">Сегодня! 🎉</div>';
+        return;
+    }
+    const days = Math.floor(diff / (1000*60*60*24));
+    const hours = Math.floor((diff % (1000*60*60*24)) / (1000*60*60));
+    const mins = Math.floor((diff % (1000*60*60)) / (1000*60));
+    document.getElementById('cd-days').textContent = days;
+    document.getElementById('cd-hours').textContent = String(hours).padStart(2,'0');
+    document.getElementById('cd-min').textContent = String(mins).padStart(2,'0');
+}
+updateCountdown();
+setInterval(updateCountdown, 60000);
+
+// === CAROUSEL ===
+(function() {
+    const track = document.getElementById('carouselTrack');
+    const dotsEl = document.getElementById('carouselDots');
+    if (!PHOTOS.length || !track) return;
+
+    function visCount() {
+        return window.innerWidth <= 420 ? 1 : window.innerWidth <= 700 ? 2 : 4;
+    }
+
+    let vis = visCount();
+    let current = 0;
+    const total = PHOTOS.length;
+
+    // Строим слайды
+    PHOTOS.forEach((src, i) => {
+        const slide = document.createElement('div');
+        slide.className = 'carousel-slide';
+        const img = document.createElement('img');
+        img.src = src;
+        img.alt = 'Референс ' + (i + 1);
+        img.loading = 'lazy';
+        slide.appendChild(img);
+        track.appendChild(slide);
+    });
+
+    function pages() { return Math.ceil(total / vis); }
+
+    // Строим точки
+    function buildDots() {
+        dotsEl.innerHTML = '';
+        for (let i = 0; i < pages(); i++) {
+            const dot = document.createElement('div');
+            dot.className = 'carousel-dot' + (i === 0 ? ' active' : '');
+            dot.addEventListener('click', () => goTo(i));
+            dotsEl.appendChild(dot);
+        }
+    }
+    buildDots();
+
+    // Переход к странице p (цикличный)
+    function goTo(p) {
+        current = ((p % pages()) + pages()) % pages();
+        // Смещение в px: каждый слайд = ширина обёртки / vis
+        const slideW = track.parentElement.offsetWidth / vis;
+        track.style.transition = 'transform 0.42s ease';
+        track.style.transform = 'translateX(-' + (current * vis * slideW) + 'px)';
+        document.querySelectorAll('.carousel-dot').forEach((d, i) =>
+            d.classList.toggle('active', i === current)
+        );
+    }
+
+    // Пересчёт при изменении размера окна
+    window.addEventListener('resize', () => {
+        vis = visCount();
+        current = 0;
+        buildDots();
+        track.style.transition = 'none';
+        track.style.transform = 'translateX(0)';
+    });
+
+    window.carouselMove = (dir) => goTo(current + dir);
+    window.goTo = goTo;
+})();
+
+// === FORM CONDITIONAL LOGIC ===
+
+function showEl(id) { const el = document.getElementById(id); if(el) el.style.display = 'block'; }
+function hideEl(id) { const el = document.getElementById(id); if(el) el.style.display = 'none'; }
+function showCond(id) { const el = document.getElementById(id); if(el) el.classList.add('show'); }
+function hideCond(id) { const el = document.getElementById(id); if(el) el.classList.remove('show'); }
+
+// Attendance
+document.querySelectorAll('input[name="attendance"]').forEach(r => {
+    r.addEventListener('change', function() {
+        const coming = this.value === 'Приеду!';
+        ['daysGroup','companionGroup','transferGroup'].forEach(id =>
+            document.getElementById(id).style.display = coming ? 'block' : 'none'
+        );
+        if (!coming) {
+            hideCond('childrenGroup'); hideCond('partnerNameGroup');
+            hideEl('partnerAlcohol'); hideEl('partnerFood'); hideEl('childrenFood');
+        }
+    });
+});
+
+// Партнёр — показывает имя, алкоголь, питание
+document.querySelectorAll('input[name="companion"]').forEach(r => {
+    r.addEventListener('change', function() {
+        const hasPartner = this.value === 'С мужем / женой / партнёром';
+        hasPartner ? showCond('partnerNameGroup') : hideCond('partnerNameGroup');
+        hasPartner ? showEl('partnerAlcohol') : hideEl('partnerAlcohol');
+        hasPartner ? showEl('partnerFood') : hideEl('partnerFood');
+        if (!hasPartner) { hideCond('foodGroupPartner'); }
+    });
+});
+
+// Имя партнёра — подставляется в заголовки
+document.getElementById('partnerName').addEventListener('input', function() {
+    const name = this.value.trim() || 'партнёр';
+    document.querySelectorAll('[data-partner-name]').forEach(el => el.textContent = name);
+});
+
+// Дети — расскажите + питание детей
+document.querySelectorAll('input[name="hasChildren"]').forEach(r => {
+    r.addEventListener('change', function() {
+        const hasKids = this.value === 'Да';
+        hasKids ? showCond('childrenGroup') : hideCond('childrenGroup');
+        hasKids ? showEl('childrenFood') : hideEl('childrenFood');
+        if (!hasKids) hideCond('foodGroupChildren');
+    });
+});
+
+// Питание — своё
+document.querySelectorAll('input[name="foodType"]').forEach(r => {
+    r.addEventListener('change', function() {
+        document.getElementById('foodGroup').classList.toggle('show', this.value === 'Есть ограничения или аллергии');
+    });
+});
+
+// Питание — партнёр
+document.querySelectorAll('input[name="foodTypePartner"]').forEach(r => {
+    r.addEventListener('change', function() {
+        document.getElementById('foodGroupPartner').classList.toggle('show', this.value === 'Есть ограничения или аллергии');
+    });
+});
+
+// Питание — дети
+document.querySelectorAll('input[name="foodTypeChildren"]').forEach(r => {
+    r.addEventListener('change', function() {
+        document.getElementById('foodGroupChildren').classList.toggle('show', this.value === 'Есть ограничения или аллергии');
+    });
+});
+
+// Выступление
+document.querySelectorAll('input[name="performance"]').forEach(r => {
+    r.addEventListener('change', function() {
+        document.getElementById('perfGroup').classList.toggle('show', this.value === 'Уже есть идея!');
+    });
+});
+
+// === FORM SUBMIT via Google Apps Script ===
+const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxvRmxjBYVmUcVeyHQL5Tbq_KJglsz-04XgWnVuHM9dPeIbE0RgOtCP-c4lUDAx9Yhb8A/exec';
+
+document.getElementById('rsvpForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    const btn = document.getElementById('submitBtn');
+    btn.disabled = true;
+    btn.textContent = 'Отправляем...';
+
+    const fd = new FormData(this);
+    const v = name => (fd.get(name) || '').toString().trim();
+
+    // Поля партнёра и детей объединяем с основными —
+    // в таблице для них нет отдельных колонок
+    let companion = v('companion');
+    if (v('partnerName')) companion += ` (${v('partnerName')})`;
+
+    let alcohol = v('alcohol');
+    if (v('alcoholPartner')) alcohol += `; партнёр: ${v('alcoholPartner')}`;
+
+    let foodType = v('foodType');
+    if (v('foodTypePartner')) foodType += `; партнёр: ${v('foodTypePartner')}`;
+    if (v('foodTypeChildren')) foodType += `; дети: ${v('foodTypeChildren')}`;
+
+    const restrictions = [];
+    if (v('foodRestrictions')) restrictions.push(v('foodRestrictions'));
+    if (v('foodRestrictionsPartner')) restrictions.push(`Партнёр: ${v('foodRestrictionsPartner')}`);
+    if (v('foodRestrictionsChildren')) restrictions.push(`Дети: ${v('foodRestrictionsChildren')}`);
+
+    const data = {
+        name: v('name'),
+        attendance: v('attendance'),
+        days: v('days'),
+        companion: companion,
+        hasChildren: v('hasChildren'),
+        childrenNeeds: v('childrenNeeds'),
+        alcohol: alcohol,
+        foodType: foodType,
+        foodRestrictions: restrictions.join(' | '),
+        performance: v('performance'),
+        performanceDesc: v('performanceDesc'),
+        transfer: v('transfer'),
+        comment: v('comment')
+    };
+
+    // no-cors: ответ Google будет непрозрачным (opaque),
+    // поэтому успех показываем сразу после отправки
+    fetch(SCRIPT_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain' },
+        body: JSON.stringify(data)
+    })
+    .finally(() => {
+        document.getElementById('rsvpForm').style.display = 'none';
+        document.getElementById('formSuccess').style.display = 'block';
+    });
+});
+
+// === SMOOTH SCROLL ===
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', function(e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+            const navH = document.querySelector('nav').offsetHeight;
+            window.scrollTo({ top: target.getBoundingClientRect().top + window.pageYOffset - navH, behavior: 'smooth' });
+        }
+    });
+});
+</script>
+</body>
+</html>
