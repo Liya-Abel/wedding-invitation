@@ -978,6 +978,16 @@
                             <input type="radio" name="transfer" value="Нужен трансфер из аэропорта">
                             <span class="ro-text">Нужен трансфер из аэропорта<span class="ro-hint">уточним маршрут ближе к дате</span></span>
                         </label>
+                        <label class="ro">
+                            <input type="radio" name="transfer" value="Еду на машине — могу взять пассажиров">
+                            <span class="ro-text">Еду на машине — могу взять пассажиров 🚙<span class="ro-hint">поможете нам довезти гостей!</span></span>
+                        </label>
+                    </div>
+                    <div class="cond-group" id="carpoolGroup">
+                        <div class="fg">
+                            <label class="fl" for="carpool">Сколько пассажиров можете взять и откуда едете?</label>
+                            <textarea id="carpool" name="carpool" placeholder="Например: 3 места, еду из Москвы, могу забрать от ЗАГСа..."></textarea>
+                        </div>
                     </div>
                 </div>
 
@@ -1201,6 +1211,13 @@ document.querySelectorAll('input[name="performance"]').forEach(r => {
     });
 });
 
+// Трансфер — своя машина
+document.querySelectorAll('input[name="transfer"]').forEach(r => {
+    r.addEventListener('change', function() {
+        document.getElementById('carpoolGroup').classList.toggle('show', this.value === 'Еду на машине — могу взять пассажиров');
+    });
+});
+
 // === FORM SUBMIT via Google Apps Script ===
 const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxvRmxjBYVmUcVeyHQL5Tbq_KJglsz-04XgWnVuHM9dPeIbE0RgOtCP-c4lUDAx9Yhb8A/exec';
 
@@ -1214,36 +1231,26 @@ document.getElementById('rsvpForm').addEventListener('submit', function(e) {
     const fd = new FormData(this);
     const v = name => (fd.get(name) || '').toString().trim();
 
-    // Поля партнёра и детей объединяем с основными —
-    // в таблице для них нет отдельных колонок
-    let companion = v('companion');
-    if (v('partnerName')) companion += ` (${v('partnerName')})`;
-
-    let alcohol = v('alcohol');
-    if (v('alcoholPartner')) alcohol += `; партнёр: ${v('alcoholPartner')}`;
-
-    let foodType = v('foodType');
-    if (v('foodTypePartner')) foodType += `; партнёр: ${v('foodTypePartner')}`;
-    if (v('foodTypeChildren')) foodType += `; дети: ${v('foodTypeChildren')}`;
-
-    const restrictions = [];
-    if (v('foodRestrictions')) restrictions.push(v('foodRestrictions'));
-    if (v('foodRestrictionsPartner')) restrictions.push(`Партнёр: ${v('foodRestrictionsPartner')}`);
-    if (v('foodRestrictionsChildren')) restrictions.push(`Дети: ${v('foodRestrictionsChildren')}`);
-
     const data = {
         name: v('name'),
         attendance: v('attendance'),
         days: v('days'),
-        companion: companion,
+        companion: v('companion'),
+        partnerName: v('partnerName'),
         hasChildren: v('hasChildren'),
         childrenNeeds: v('childrenNeeds'),
-        alcohol: alcohol,
-        foodType: foodType,
-        foodRestrictions: restrictions.join(' | '),
+        alcohol: v('alcohol'),
+        alcoholPartner: v('alcoholPartner'),
+        foodType: v('foodType'),
+        foodRestrictions: v('foodRestrictions'),
+        foodTypePartner: v('foodTypePartner'),
+        foodRestrictionsPartner: v('foodRestrictionsPartner'),
+        foodTypeChildren: v('foodTypeChildren'),
+        foodRestrictionsChildren: v('foodRestrictionsChildren'),
         performance: v('performance'),
         performanceDesc: v('performanceDesc'),
         transfer: v('transfer'),
+        carpool: v('carpool'),
         comment: v('comment')
     };
 
