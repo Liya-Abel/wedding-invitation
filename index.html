@@ -675,6 +675,9 @@
             <div class="info-box">
                 <strong>🛏 Важно знать:</strong> В доме не так много отдельных изолированных комнат. Скорее всего, будет формат «все вместе» — уютно и по-домашнему, но без гарантии личного пространства. Готовьтесь к атмосфере летнего лагеря, хорошей компании и ночным разговорам!
             </div>
+            <div class="info-box">
+                <strong>🧴 Если остаётесь с ночёвкой:</strong> возьмите с собой средства личной гигиены и необходимые лекарства, если принимаете. О базовом не переживайте — мыло, шампуни, гели для душа и зубные пасты будут на месте. Берите только то индивидуальное, без чего вам никак.
+            </div>
             <p class="accomm-note">Если у вас особые пожелания или требования к размещению — напишите нам в анкете. Постараемся все учесть.</p>
         </div>
     </div>
@@ -759,6 +762,25 @@
                         <option value="13–14 августа">13–14 августа — свадьба + чилл</option>
                         <option value="13–15 августа">13–15 августа — свадьба + чилл + отъезд</option>
                     </select>
+                </div>
+
+                <!-- Ночлег — показывается только если "Приеду!" -->
+                <div class="fg" id="accommodationGroup" style="display:none;">
+                    <label class="fl">Ночлег <span class="req">*</span></label>
+                    <div class="rg">
+                        <label class="ro">
+                            <input type="radio" name="accommodation" value="Нужен ночлег — я из другого города">
+                            <span class="ro-text">Мне нужен ночлег — я из другого города 🛏</span>
+                        </label>
+                        <label class="ro">
+                            <input type="radio" name="accommodation" value="Хочу остаться с ночёвкой (я из Петербурга)">
+                            <span class="ro-text">Хочу остаться с ночёвкой<span class="ro-hint">я из Петербурга, но уезжать не хочу</span></span>
+                        </label>
+                        <label class="ro">
+                            <input type="radio" name="accommodation" value="Буду возвращаться домой">
+                            <span class="ro-text">Буду возвращаться домой / я с вами на один день 🏠</span>
+                        </label>
+                    </div>
                 </div>
 
                 <!-- С кем приедешь — показывается только если "Приеду!" -->
@@ -1146,7 +1168,7 @@ function hideCond(id) { const el = document.getElementById(id); if(el) el.classL
 document.querySelectorAll('input[name="attendance"]').forEach(r => {
     r.addEventListener('change', function() {
         const coming = this.value === 'Приеду!';
-        ['daysGroup','companionGroup','transferGroup'].forEach(id =>
+        ['daysGroup','accommodationGroup','companionGroup','transferGroup'].forEach(id =>
             document.getElementById(id).style.display = coming ? 'block' : 'none'
         );
         if (!coming) {
@@ -1235,6 +1257,7 @@ document.getElementById('rsvpForm').addEventListener('submit', function(e) {
         name: v('name'),
         attendance: v('attendance'),
         days: v('days'),
+        accommodation: v('accommodation'),
         companion: v('companion'),
         partnerName: v('partnerName'),
         hasChildren: v('hasChildren'),
